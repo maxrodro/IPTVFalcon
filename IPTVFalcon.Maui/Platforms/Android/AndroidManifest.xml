@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Sirve en TV (control remoto) y en celular (táctil). -->
+  <uses-feature android:name="android.software.leanback" android:required="false" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <!-- enableOnBackInvokedCallback=false: Volver debe llegar como tecla a la app.
+       usesCleartextTraffic: muchos servidores IPTV solo ofrecen http.
+       allowBackup=false: las cuentas guardadas no salen del equipo. -->
+  <application android:enableOnBackInvokedCallback="false" android:allowBackup="false" android:banner="@drawable/banner" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:usesCleartextTraffic="true"></application>
+</manifest>

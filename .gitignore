@@ -1,0 +1,19 @@
+# Compilaciones y paquetes
+bin/
+obj/
+Debug/
+Release/
+*.apk
+*.aab
+*.wgt
+.vs/
+*.user
+.tizen-rds/
+
+# Cuentas y claves: nunca se suben
+debug-account.js
+*.env
+*.p12
+*.pwd
+*.keystore
+*.jks

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, user-scalable=no">
+<title>IPTV Falcon</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="$WEBAPIS/webapis/webapis.js"></script>
+</head>
+<body>
+<object id="av" type="application/avplayer"></object>
+<video id="html5"></video>
+
+<!-- Pantalla de arranque: visible hasta entrar o pedir la cuenta. -->
+<div id="splash"><img src="icon.png" alt=""><div class="brand">IPTV <b>Falcon</b></div><i></i></div>
+
+<div id="exit" hidden><div class="box">
+  <h2>¿Deseas salir?</h2>
+  <p>Se cerrará IPTV Falcon.</p>
+  <div class="bar"><span id="x-no">Cancelar</span><span id="x-yes">Salir</span></div>
+</div></div>
+
+<div id="login" class="screen" hidden>
+  <div class="brand">IPTV <b>Falcon</b></div>
+  <h1>Agregar cuenta</h1>
+  <label>Servidor<input id="f-url" type="url" placeholder="https://servidor:puerto" autocomplete="off"></label>
+  <label>Usuario<input id="f-user" type="text" autocomplete="off"></label>
+  <label>Contraseña<input id="f-pass" type="password" autocomplete="off"></label>
+  <button id="f-ok">Conectar</button>
+  <p id="login-msg"></p>
+</div>
+
+<div id="main" class="screen" hidden>
+  <header>
+    <div class="logo"><i><img src="logo.png" alt=""></i><div class="brand">IPTV <b>Falcon</b></div></div>
+    <nav id="tabs"></nav>
+    <div id="status">Conectado</div>
+    <div id="clock"></div>
+  </header>
+  <section id="cats-panel" class="panel">
+    <div class="phead"><span id="cats-title" class="ptitle">Categorías</span><span id="cat-count" class="pill"></span></div>
+    <div id="search"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 100 14 7 7 0 000-14z M16 16l4 4"/></svg><input id="q" type="text" placeholder="Buscar película" autocomplete="off" tabindex="-1"></div>
+    <div id="cats" class="list"></div>
+  </section>
+  <section id="items-panel" class="panel">
+    <div class="phead"><span id="items-title" class="ptitle"></span><span id="items-live" class="live">EN VIVO</span><span id="items-count"></span><span id="sort" hidden></span></div>
+    <div id="items" class="list"></div>
+  </section>
+  <aside id="detail" class="panel">
+    <div id="d-media"><img id="d-img" alt=""><span id="d-live" class="live">EN VIVO</span></div>
+    <div id="d-body">
+      <div id="d-chips"><span id="d-chip"></span><span id="d-cat"></span></div>
+      <h2 id="d-title"></h2>
+      <div id="d-info"></div>
+    </div>
+    <div id="d-actions"><button id="d-play" tabindex="-1"></button><button id="d-fav" tabindex="-1">☆</button></div>
+  </aside>
+  <section id="favs">
+    <h2>Tus Favoritos</h2>
+    <p>Acceso rápido a tus canales en vivo, películas y series guardadas.</p>
+    <div id="f-filters"></div>
+    <div id="f-live-sec" class="fsec"><div class="fhead"><h3>Canales en vivo</h3><span id="f-live-count"></span></div><div id="f-live" class="frow"></div></div>
+    <div id="f-vod-sec" class="fsec"><div class="fhead"><h3>Películas y Series</h3><span id="f-vod-count"></span></div><div id="f-vod" class="frow"></div></div>
+    <div id="f-empty" class="empty">Aún no tienes favoritos. Agrégalos con el botón amarillo.</div>
+  </section>
+  <section id="accounts">
+    <h2>Perfiles y Cuentas IPTV</h2>
+    <p>Elige quién está viendo o cambia entre tus listas Xtream Codes.</p>
+    <h3 class="t1">Perfiles de usuario</h3>
+    <div id="a-profiles"></div>
+    <h3 class="t2">Listas IPTV conectadas</h3>
+    <button id="a-add" tabindex="-1">＋&nbsp; Añadir lista IPTV</button>
+    <button id="a-chpin" tabindex="-1" hidden>Cambiar PIN</button>
+    <div id="a-lists"></div>
+    <div id="a-pin" hidden>
+      <div class="box">
+        <h3 id="p-title"></h3>
+        <div id="p-dots"></div>
+        <div id="p-msg"></div>
+        <div id="p-keys"></div>
+      </div>
+    </div>
+    <div id="a-form" hidden>
+      <div class="box">
+        <h3>Nuevo perfil</h3>
+        <input id="a-name" type="text" maxlength="18" placeholder="Nombre" autocomplete="off" tabindex="-1">
+        <div id="a-type"></div>
+        <div class="bar"><span id="a-create">Crear</span><span id="a-cancel">Cancelar</span></div>
+      </div>
+    </div>
+  </section>
+  <footer><div id="hint"></div><div id="sign" class="sign">IPTV Falcon TV · Guía en vivo</div></footer>
+</div>
+
+<div id="serie" class="screen" hidden>
+  <header>
+    <button id="s-back" tabindex="-1">←&nbsp; Volver a Series</button>
+    <div class="brand">IPTV <b>Falcon</b></div><span class="sub">· Detalle de serie</span>
+    <div id="s-status">Conectado</div>
+    <div id="s-clock"></div>
+  </header>
+  <section id="s-hero">
+    <div id="s-art"></div>
+    <div class="info">
+      <div class="chips"><span class="chip">SERIE</span><span id="s-meta"></span></div>
+      <h2 id="s-title"></h2>
+      <p id="s-plot"></p>
+    </div>
+    <div class="actions"><button id="s-play" tabindex="-1"></button><button id="s-fav" tabindex="-1">☆</button></div>
+  </section>
+  <div id="s-bar"><div id="s-seasons"></div><span id="s-count"></span></div>
+  <div id="s-eps"></div>
+  <footer><div id="s-hint" class="hints"></div><div class="sign">IPTV Falcon TV · Detalle de serie</div></footer>
+</div>
+
+<div id="live" hidden>
+  <div id="l-sub-text"></div>
+  <div id="l-ui">
+    <div class="shade top"></div><div class="shade bottom"></div>
+    <button id="l-back" tabindex="-1">←&nbsp; Volver a TV en vivo</button>
+    <span id="l-badge">EN VIVO</span>
+    <div id="l-right"><span id="l-quality" hidden></span><span id="l-clock"></span></div>
+    <div id="l-panel">
+      <div id="l-line"><span id="l-chip"></span><span id="l-cat"></span><span id="l-state"></span></div>
+      <h2 id="l-title"></h2>
+      <div id="l-buttons"><button id="l-pause" tabindex="-1"></button><button id="l-rew" tabindex="-1"></button><button id="l-subs" tabindex="-1"></button><button id="l-fav" tabindex="-1"></button></div>
+      <div id="l-progress"><span id="l-from"></span><div id="l-bar"><i></i></div><span id="l-now">En directo</span></div>
+    </div>
+    <h3 id="l-quick">Cambio rápido de canal</h3>
+    <div id="l-help">Flechas izquierda / derecha para cambiar</div>
+    <div id="l-cards"></div>
+  </div>
+</div>
+<div id="vod" hidden>
+  <div id="v-sub-text"></div>
+  <div id="v-ui">
+    <div class="shade top"></div><div class="shade bottom"></div>
+    <button id="v-back" tabindex="-1"></button>
+    <div id="v-right"><span id="v-badge"></span><span id="v-quality" hidden></span><span id="v-clock"></span></div>
+    <div id="v-panel">
+      <div id="v-line"><span id="v-chip"></span><span id="v-cat"></span><span id="v-state"></span></div>
+      <h2 id="v-title"></h2>
+      <div id="v-buttons"><button id="v-rew" tabindex="-1"></button><button id="v-pause" tabindex="-1"></button><button id="v-fwd" tabindex="-1"></button><button id="v-subs" tabindex="-1"></button><button id="v-fav" tabindex="-1"></button><button id="v-next" tabindex="-1"></button></div>
+      <div id="v-progress"><span id="v-from"></span><div id="v-bar"><i></i></div><span id="v-total"></span></div>
+    </div>
+    <h3 id="v-quick"></h3>
+    <div id="v-help">Abajo para elegir · OK para reproducir</div>
+    <div id="v-cards"></div>
+  </div>
+</div>
+<div id="spin" hidden><i></i><b></b></div>
+<div id="toast" hidden></div>
+
+<script src="js/xtream.js"></script>
+<script src="js/store.js"></script>
+<script src="js/player.js"></script>
+<script src="js/series.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/accounts.js"></script>
+<script src="js/live.js"></script>
+<script src="js/vod.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
